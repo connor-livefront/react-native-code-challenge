@@ -3,6 +3,7 @@ import {
 } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { AppStackParams } from '@app/RootNavigator';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 type Props = NativeStackScreenProps<AppStackParams, "RestaurantDetails">;
 
@@ -10,10 +11,16 @@ type Props = NativeStackScreenProps<AppStackParams, "RestaurantDetails">;
  * Display information about the selected restaurant.
  */
 export function RestaurantDetailsScreen({ route }: Props) {
+  const insets = useSafeAreaInsets();
   const { restaurant } = route.params;
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <ScrollView 
+      contentContainerStyle={[
+        styles.container,
+        { paddingBottom: insets.bottom }
+        ]}
+      >
 
       {/* Restaurant name with categories */}
       <View style={styles.header}>

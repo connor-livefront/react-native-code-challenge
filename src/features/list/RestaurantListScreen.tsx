@@ -5,6 +5,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { AppStackParams } from '@app/RootNavigator';
 import { useRestaurants } from '@shared/hooks/useRestaurants';
 import { Restaurant } from '@shared/types/Restaurant';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 type Props = NativeStackScreenProps<AppStackParams, "RestaurantList">;
 
@@ -13,6 +14,7 @@ type Props = NativeStackScreenProps<AppStackParams, "RestaurantList">;
  */
 export function RestaurantListScreen({ navigation }: Props) {
   const { data: restaurants, isLoading, error, refetch } = useRestaurants();
+  const insets = useSafeAreaInsets();
 
   if (isLoading) {
     return (
@@ -38,7 +40,10 @@ export function RestaurantListScreen({ navigation }: Props) {
     <FlatList
       data={restaurants}
       keyExtractor={item => String(item.fsq_place_id)}
-      contentContainerStyle={styles.list}
+      contentContainerStyle={[
+        styles.list,
+        { paddingBottom: insets.bottom }
+      ]}
       ItemSeparatorComponent={() => <View style={styles.separator} />}
       renderItem={({ item }) => (
         <RestaurantRow

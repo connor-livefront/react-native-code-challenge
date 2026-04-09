@@ -1,13 +1,14 @@
 import {
-  ActivityIndicator, Button, Pressable, StyleSheet, Text, View
+  ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View
 } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { AppStackParams } from '@app/RootNavigator';
 import { useRestaurants } from '@shared/hooks/useRestaurants';
+import { Restaurant } from '@shared/types/Restaurant';
 
 type Props = NativeStackScreenProps<AppStackParams, "RestaurantList">;
 
-export function RestaurantListScreen({ route }: Props) {
+export function RestaurantListScreen({ navigation }: Props) {
   const { data: restaurants, isLoading, isError, refetch } = useRestaurants();
 
   if (isLoading) {
@@ -30,9 +31,27 @@ export function RestaurantListScreen({ route }: Props) {
   }
 
   return (
-    <Button
-      title="Loaded placeholder" // todo
+    <FlatList
+      data={restaurants}
+      keyExtractor={item => String(item.fsq_place_id)}
+      contentContainerStyle={styles.list}
+      ItemSeparatorComponent={() => <View style={styles.separator} />}
+      renderItem={({ item }) => (
+        <RestaurantRow
+          restaurant={item}
+          onPress={() => navigation.navigate('RestaurantDetails', { restaurant: item })}
+        />
+      )}
     />
+  )
+}
+
+function RestaurantRow({ restaurant, onPress }: { restaurant: Restaurant; onPress: () => void }) {
+  return (
+    <Pressable onPress={onPress} style={styles.row} testID={`post-row-${restaurant.fsq_place_id}`}>
+      <Text style={styles.rowTitle} numberOfLines={1}>{restaurant.name}</Text>
+      <Text style={styles.rowBody} numberOfLines={2}>{restaurant.categories.map((c) => c.name).join(", ")}</Text>
+    </Pressable>
   );
 }
 

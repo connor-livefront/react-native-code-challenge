@@ -2,6 +2,11 @@
   "expo": {
     "name": "react-native-code-challenge",
     "slug": "react-native-code-challenge",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "extra": {
+      "eas": {
+        "projectId": "1d8a6f38-008c-49b5-b33c-534310fb1482"
+      }
+    }
   }
 }

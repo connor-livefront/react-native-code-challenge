@@ -8,8 +8,11 @@ import { Restaurant } from '@shared/types/Restaurant';
 
 type Props = NativeStackScreenProps<AppStackParams, "RestaurantList">;
 
+/**
+ * Screen to display the list of restaurant results from the API.
+ */
 export function RestaurantListScreen({ navigation }: Props) {
-  const { data: restaurants, isLoading, isError, refetch } = useRestaurants();
+  const { data: restaurants, isLoading, error, refetch } = useRestaurants();
 
   if (isLoading) {
     return (
@@ -19,10 +22,11 @@ export function RestaurantListScreen({ navigation }: Props) {
     );
   }
 
-  if (isError || !restaurants) {
+  if (error || !restaurants) {
+    const errorMessage = error?.message || "Failed to load posts."
     return (
       <View style={styles.centered}>
-        <Text style={styles.errorText}>Failed to load posts.</Text>
+        <Text style={styles.errorText}>${errorMessage}</Text>
         <Pressable onPress={() => refetch()} style={styles.retryButton}>
           <Text style={styles.retryText}>Retry</Text>
         </Pressable>

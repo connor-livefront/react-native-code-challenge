@@ -1,5 +1,7 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { RestaurantListScreen } from '@features/list/RestaurantListScreen';
+import { Restaurant } from '@shared/types/Restaurant';
+import { RestaurantDetailsScreen } from '@features/details/RestaurantDetailsScreen';
 
 export type RootStackParams = {
   App: undefined;
@@ -7,6 +9,7 @@ export type RootStackParams = {
 
 export type AppStackParams = {
   RestaurantList: undefined;
+  RestaurantDetails: { restaurant: Restaurant };
 };
 
 const Root = createNativeStackNavigator<RootStackParams>();
@@ -16,6 +19,7 @@ function AppNavigator() {
   return (
     <AppStack.Navigator>
       <AppStack.Screen name="RestaurantList" component={RestaurantListScreen} />
+      <AppStack.Screen name="RestaurantDetails" component={RestaurantDetailsScreen} />
     </AppStack.Navigator>
   );
 }

@@ -2,6 +2,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { RestaurantListScreen } from '@features/list/RestaurantListScreen';
 import { Restaurant } from '@shared/types/Restaurant';
 import { RestaurantDetailsScreen } from '@features/details/RestaurantDetailsScreen';
+import { Colors } from '@shared/theme/colors';
 
 export type RootStackParams = {
   App: undefined;
@@ -26,7 +27,14 @@ function AppNavigator() {
 
 export function RootNavigator() {
   return (
-    <Root.Navigator screenOptions={{ headerShown: false }}>
+    <Root.Navigator 
+      screenOptions={{
+        headerShown: false,
+        contentStyle: {
+          backgroundColor: Colors.background
+        }
+      }}
+    >
       <Root.Screen name="App" component={AppNavigator} />
     </Root.Navigator>
   );

@@ -4,6 +4,7 @@ import {
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { AppStackParams } from '@app/RootNavigator';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Colors } from '@shared/theme/colors';
 
 type Props = NativeStackScreenProps<AppStackParams, "RestaurantDetails">;
 
@@ -15,7 +16,7 @@ export function RestaurantDetailsScreen({ route }: Props) {
   const { restaurant } = route.params;
 
   return (
-    <ScrollView 
+    <ScrollView
       contentContainerStyle={[
         styles.container,
         { paddingBottom: insets.bottom }
@@ -72,15 +73,15 @@ function DetailSection({ label, children }: { label: string; children: React.Rea
 }
 
 const styles = StyleSheet.create({
-  container:     { padding: 20, gap: 0 },
+  container:     { padding: 20, gap: 0, backgroundColor: Colors.background },
   header:        { gap: 6, marginBottom: 20 },
-  name:          { fontSize: 26, fontWeight: '700' },
-  categories:    { fontSize: 14, color: '#888' },
-  divider:       { height: 1, backgroundColor: '#e5e5e5', marginBottom: 8 },
+  name:          { fontSize: 26, fontWeight: '700', color: Colors.text },
+  categories:    { fontSize: 14, color: Colors.textMuted },
+  divider:       { height: 1, backgroundColor: Colors.border, marginBottom: 8 },
   section:       { paddingVertical: 14, gap: 4,
-                   borderBottomWidth: 1, borderBottomColor: '#e5e5e5' },
-  sectionLabel:  { fontSize: 11, fontWeight: '600', color: '#888',
+                   borderBottomWidth: 1, borderBottomColor: Colors.border },
+  sectionLabel:  { fontSize: 11, fontWeight: '600', color: Colors.textMuted,
                    textTransform: 'uppercase', letterSpacing: 0.8 },
-  infoText:      { fontSize: 15, color: '#333', lineHeight: 22 },
-  link:          { fontSize: 15, color: '#007AFF' },
+  infoText:      { fontSize: 15, color: Colors.text, lineHeight: 22 },
+  link:          { fontSize: 15, color: Colors.accent },
 });

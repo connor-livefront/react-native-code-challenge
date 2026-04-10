@@ -6,6 +6,7 @@ import type { AppStackParams } from '@app/RootNavigator';
 import { useRestaurants } from '@shared/hooks/useRestaurants';
 import { Restaurant } from '@shared/types/Restaurant';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Colors } from '@shared/theme/colors';
 
 type Props = NativeStackScreenProps<AppStackParams, "RestaurantList">;
 
@@ -64,15 +65,16 @@ function RestaurantRow({ restaurant, onPress }: { restaurant: Restaurant; onPres
   );
 }
 
+
 const styles = StyleSheet.create({
   centered:    { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12 },
-  list:        { padding: 16, gap: 0 },
-  separator:   { height: 1, backgroundColor: '#e5e5e5' },
+  list:        { padding: 16, gap: 0, backgroundColor: Colors.background },
+  separator:   { height: 1, backgroundColor: Colors.background },
   row:         { paddingVertical: 14, paddingHorizontal: 4, gap: 6 },
-  rowTitle:    { fontSize: 16, fontWeight: '600', textTransform: 'capitalize' },
-  rowBody:     { fontSize: 13, color: '#666', lineHeight: 18 },
-  errorText:   { fontSize: 16, color: '#c00' },
+  rowTitle:    { fontSize: 16, fontWeight: '600', textTransform: 'capitalize', color: Colors.text, },
+  rowBody:     { fontSize: 13, color: Colors.textMuted, lineHeight: 18 },
+  errorText:   { fontSize: 16, color: Colors.error},
   retryButton: { paddingHorizontal: 24, paddingVertical: 10,
-                 backgroundColor: '#eee', borderRadius: 8 },
+                backgroundColor: Colors.background, borderRadius: 8 },
   retryText:   { fontSize: 15, fontWeight: '600' },
 });

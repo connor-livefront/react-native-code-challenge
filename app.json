@@ -7,6 +7,11 @@
       "eas": {
         "projectId": "1d8a6f38-008c-49b5-b33c-534310fb1482"
       }
+    },
+    "ios": {
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "We use your location to find restaurants near you."
+      }
     }
   }
 }

@@ -1,9 +1,16 @@
 import { useQuery } from '@tanstack/react-query'
 import { restaurantApi } from '../api/restuarantApi'
 
-export function useRestaurants() {
+const livefrontCoordsPlaceholer = {
+  lat: 45.00098188260979,
+  long: -93.24457589149254
+}
+
+export function useRestaurants(latitude: number | null, longitude: number | null) {
+  const lat = latitude || livefrontCoordsPlaceholer.lat
+  const long = longitude || livefrontCoordsPlaceholer.long
   return useQuery({
-    queryKey: ['/places/search?query=restaurants'],
-    queryFn: restaurantApi.getRestaurants,
-  });
+    queryKey: ['restaurants', latitude, longitude],
+    queryFn: () => restaurantApi.getRestaurants(lat, long)
+  })
 }

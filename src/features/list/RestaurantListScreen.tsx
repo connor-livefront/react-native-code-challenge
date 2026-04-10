@@ -4,6 +4,7 @@ import {
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { AppStackParams } from '@app/RootNavigator';
 import { useRestaurants } from '@shared/hooks/useRestaurants';
+import { useLocation } from '@shared/hooks/useLocation';
 import { Restaurant } from '@shared/types/Restaurant';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Colors } from '@shared/theme/colors';
@@ -14,13 +15,25 @@ type Props = NativeStackScreenProps<AppStackParams, "RestaurantList">;
  * Screen to display the list of restaurant results from the API.
  */
 export function RestaurantListScreen({ navigation }: Props) {
-  const { data: restaurants, isLoading, error, refetch } = useRestaurants();
+  const { location, isLoading: locationLoading, error: locationError } = useLocation();
+  const { data: restaurants, isLoading: restuarantsLoading, error, refetch } = useRestaurants(
+    location?.latitude ?? null,
+    location?.longitude ?? null,
+  );
   const insets = useSafeAreaInsets();
 
-  if (isLoading) {
+  if (restuarantsLoading || locationLoading) {
     return (
       <View style={styles.centered}>
         <ActivityIndicator testID="loading-indicator" size="large" />
+      </View>
+    );
+  }
+
+  if (locationError) {
+    return (
+      <View style={styles.centered}>
+        <Text style={styles.errorText}>{locationError}</Text>
       </View>
     );
   }

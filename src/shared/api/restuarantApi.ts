@@ -6,6 +6,13 @@ interface FoursquareResponse {
 }
 
 export const restaurantApi = {
-  getRestaurants: () =>
-    foursquareApi.get<FoursquareResponse>('/places/search?query=restaurants').then(r => r.data.results)
+  getRestaurants: (latitude: number, longitude: number) =>
+    foursquareApi.get<FoursquareResponse>('/places/search', {
+      params: {
+        query: 'restaurants',
+        ll: `${latitude},${longitude}`,
+        limit: 20,
+      }
+    })
+    .then(r => r.data.results)
 }

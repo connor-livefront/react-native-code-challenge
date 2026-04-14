@@ -5,7 +5,8 @@
       "@app/*": ["./src/app/*"],
       "@features/*": [ "./src/features/*"],
       "@shared/*": ["./src/shared/*"]
-    }
+    },
+    "types": ["jest"]
   },
   "extends": "expo/tsconfig.base"
 }

@@ -1,6 +1,7 @@
 import {
-  ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View
+  ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View,
 } from 'react-native';
+import { useEffect } from 'react';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { AppStackParams } from '@app/RootNavigator';
 import { useRestaurants } from '@shared/hooks/useRestaurants';
@@ -21,6 +22,11 @@ export function RestaurantListScreen({ navigation }: Props) {
     location?.longitude ?? null,
   );
   const insets = useSafeAreaInsets();
+
+  // Set the title of the screen to be the user's current location.
+  useEffect(() => {
+    navigation.setOptions({ title: location?.locationName ?? "Nearby Restaurants" });
+  }, [location?.locationName, navigation]);
 
   if (restuarantsLoading || locationLoading) {
     return (

@@ -20,7 +20,7 @@ function AppNavigator() {
   return (
     <AppStack.Navigator>
       <AppStack.Screen name="RestaurantList" component={RestaurantListScreen} />
-      <AppStack.Screen name="RestaurantDetails" component={RestaurantDetailsScreen} />
+      <AppStack.Screen name="RestaurantDetails" component={RestaurantDetailsScreen} options={{ headerTitle: "" }} />
     </AppStack.Navigator>
   );
 }
